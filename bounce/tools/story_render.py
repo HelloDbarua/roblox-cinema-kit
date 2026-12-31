@@ -95,13 +95,18 @@ for f in glob.glob(os.path.join(fdir, "*.png")):
 import foley  # noqa: E402
 sfx, pairs, amb, post_effects = [], [], [], []
 prev_set = None
+prev_f1 = 0
 for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     f0, f1 = story.frames_of(t0, t1)
     src = sorted(glob.glob(os.path.join(clip, "segs", str(i), "frames", "*.png")))
     if len(src) != f1 - f0:
         print("segment %d has %d frames, expected %d" % (i, len(src), f1 - f0))
+    if f0 > prev_f1 and src:
+        for gap_f in range(prev_f1, f0):
+            pairs.append((src[0], os.path.join(fdir, "%04d.png" % (gap_f + 1))))
     for k, s in enumerate(src[: f1 - f0]):
         pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1))))
+    prev_f1 = max(prev_f1, f0 + min(len(src), f1 - f0))
     bake = json.load(open(os.path.join(clip, "segs", str(i), "bake.json")))
     base = f0 / FPS
     fx, bed = foley.segment(bake, base, set_name, prev_set)
@@ -193,5 +198,5 @@ silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)
 out = os.path.join(clip, "out.mp4")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", os.path.join(clip, "audio", "final_audio.wav"),
-                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], check=True)
 print("done ->", out)

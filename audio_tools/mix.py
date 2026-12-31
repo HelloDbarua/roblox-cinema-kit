@@ -192,7 +192,7 @@ def _build_music_stereo(n, cfg, is_cinema):
                 tr = load_stereo(fp)
                 seg = np.tile(tr, (1 + (i1 - i0) // max(1, len(tr)), 1))[:i1 - i0]
             else:
-                seg = _synth_mood(spec, (i1 - i0) / SR)[:i1 - i0]
+                seg = _synth_mood(spec, (i1 - i0 + 32) / SR)[:i1 - i0]
             r_cur = rms(seg)
             if r_cur > -80:
                 seg = seg * 10 ** ((-22.0 - r_cur) / 20.0)
@@ -200,7 +200,8 @@ def _build_music_stereo(n, cfg, is_cinema):
             if fade > 1:
                 seg[:fade] *= np.linspace(0, 1, fade)[:, None]
                 seg[-fade:] *= np.linspace(1, 0, fade)[:, None]
-            out[i0:i1] += seg
+            m_len = min(len(seg), i1 - i0)
+            out[i0:i0 + m_len] += seg[:m_len]
         return out, "dynamic_cinema_score"
 
     mfile = next((f for f in sorted(glob.glob("audio/music.*"))), None)

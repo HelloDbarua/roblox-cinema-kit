@@ -111,17 +111,42 @@ def main():
             "--view-transform", meta["view_transform"], "--view-look", meta["view_look"],
             "--ca", str(meta["chromatic_aberration"]),
             "--rig-style", meta["rig_style"], "--face-pack", meta["face_pack"]])
-    if args.frames:
-        cmd += ["--frames", args.frames]
     if args.quality:
         cmd += ["--quality", args.quality]
     if args.look:
         cmd += ["--look", args.look]
-    r = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, HOST_PYTHON=sys.executable))
-    if "RENDERED" not in r.stdout:
-        print(r.stdout[-4000:])
-        print(r.stderr[-4000:])
-        sys.exit("render failed")
+    n_total = len(data["frames"])
+    if args.frames:
+        f_a, f_b = (int(x) for x in args.frames.split("-"))
+    else:
+        f_a, f_b = 1, n_total
+    env_b = dict(os.environ, HOST_PYTHON=sys.executable)
+    cur_a = f_a
+    r = None
+    for attempt in range(8):
+        run_cmd = list(cmd) + ["--frames", "%d-%d" % (cur_a, f_b)]
+        r = subprocess.run(run_cmd, capture_output=True, text=True, env=env_b)
+        if "RENDERED" in r.stdout:
+            break
+        nxt = cur_a
+        while nxt <= f_b:
+            fp = os.path.join(fdir, "%04d.png" % nxt)
+            if not (os.path.isfile(fp) and os.path.getsize(fp) > 1024):
+                break
+            nxt += 1
+        if nxt > f_b:
+            break
+        if nxt <= cur_a and attempt >= 2:
+            break
+        print("render interrupted at frame %d/%d — resuming (attempt %d)..." % (nxt, f_b, attempt + 2), flush=True)
+        cur_a = nxt
+    missing = [k for k in range(f_a, f_b + 1)
+               if not (os.path.isfile(os.path.join(fdir, "%04d.png" % k))
+                       and os.path.getsize(os.path.join(fdir, "%04d.png" % k)) > 1024)]
+    if missing:
+        print(r.stdout[-4000:] if r else "")
+        print(r.stderr[-4000:] if r else "")
+        sys.exit("render failed (%d missing frames starting at %d)" % (len(missing), missing[0]))
     import post
     post.captions(fdir, data)
     post.sheet(fdir, out, data["fps"])

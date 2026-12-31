@@ -122,12 +122,13 @@ def build(rng, lk):
     C.box((0, 0, H + 0.2), (2 * X + 50, Y1 - Y0 + 50, 0.4), mat("cb_ceil", "#242936" if night else "#e6dfd3", 0.9))
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
 
-    # Cinema lighting: warm tungsten lamp key + cool blue monitor/window fill + clear face key so wood walls & expressions pop!
+    # Cinema lighting: warm tungsten lamp key + cool blue monitor/window fill + clear face key + subtle wood wall wash
     if night:
-        K.area_light((-4.4, dy + 0.5, 5.6), (2.8, 2.8), 320.0, "#ffbe6b", shadow=True)
-        K.area_light((0.5, 2.5, 5.8), (8.0, 5.0), 260.0, "#7ab8ff", shadow=False, rot=(math.radians(-68), 0, 0))
-        K.area_light((0.0, dy + 2.5, 4.8), (5.5, 3.0), 180.0, "#5ba4ff", shadow=False, rot=(math.radians(78), 0, 0))
-        K.area_light((0.0, 3.5, H - 0.8), (14.0, 10.0), 165.0, "#6b84b8", shadow=False)
+        K.area_light((-4.4, dy + 0.5, 5.6), (3.0, 3.0), 520.0, "#ffbe6b", shadow=True)
+        K.area_light((0.5, 2.5, 5.8), (8.5, 5.5), 340.0, "#8ac2ff", shadow=False, rot=(math.radians(-68), 0, 0))
+        K.area_light((0.0, dy + 2.5, 4.8), (5.5, 3.0), 240.0, "#5ba4ff", shadow=False, rot=(math.radians(78), 0, 0))
+        K.area_light((0.0, -4.5, 6.2), (14.0, 6.0), 1100.0, "#6e88b8", shadow=False, rot=(math.radians(85), 0, 0))
+        K.area_light((0.0, 1.5, H - 0.8), (16.0, 12.0), 420.0, "#7492c9", shadow=False)
     else:
         K.area_light((7.2, Y0 + 2.0, 7.0), (5.0, 4.2), 540.0, "#fff2dc", shadow=True, rot=(math.radians(82), 0, 0))
         K.area_light((-4.4, dy + 0.5, 5.2), (2.4, 2.4), 220.0, "#ffc878", shadow=False)

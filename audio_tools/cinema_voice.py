@@ -145,11 +145,11 @@ def make_cinema_voice(clip):
         min_dur = float(b.get("dur", 0.0))
         music = b.get("music")
 
+        t0_beat = cur_t
         if pause_before > 0:
             segments.append(np.zeros(int(pause_before * SR), dtype=np.float32))
             cur_t += pause_before
 
-        t0_beat = cur_t
         clean_text = text.strip('"“”').strip()
         b_words = [w for w in text.split() if w.strip()]
 
