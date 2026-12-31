@@ -1,0 +1,35 @@
+{
+  "mode": "cinema",
+  "engine": "eevee",
+  "captions": "",
+  "rig_style": "sharp",
+  "voice": {
+    "provider": "edge",
+    "speed": 1.0,
+    "edge_voice": "en-US-AndrewNeural",
+    "edge_higher": 1.0,
+    "kokoro_voice": "am_puck",
+    "kokoro_higher": 1.0,
+    "elevenlabs_voice": "pNInz6obpgDQGcFmaJgB",
+    "elevenlabs_model": "eleven_multilingual_v2",
+    "elevenlabs_higher": 1.0,
+    "elevenlabs_tempo": 1.0,
+    "cast_voices": {
+      "narrator": {"edge": "en-US-AndrewNeural"},
+      "leo": {"edge": "en-US-AndrewNeural"},
+      "ruby": {"edge": "en-US-AnaNeural"},
+      "mom": {"edge": "en-US-AvaNeural"},
+      "villain": {"edge": "en-US-ChristopherNeural"},
+      "officer": {"edge": "en-US-GuyNeural"},
+      "todd": {"edge": "en-US-BrianNeural"},
+      "oldman": {"edge": "en-GB-RyanNeural"}
+    }
+  },
+  "main_character": "",
+  "music": "",
+  "music_db": 18,
+  "huss": false,
+  "blender": "",
+  "render_jobs": 2,
+  "gpu_backend": ""
+}

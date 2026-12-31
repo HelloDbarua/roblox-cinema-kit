@@ -1,0 +1,9 @@
+{
+  "use": "foggy suburban night cul-de-sac with wet mirror-reflective asphalt, glowing house windows, streetlamps, and headlight-ringed cars",
+  "look": "cinema_night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -10, 14, 10],
+  "lanes": [],
+  "spots": []
+}

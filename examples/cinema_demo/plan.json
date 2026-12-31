@@ -1,0 +1,233 @@
+{
+  "mode": "cinema",
+  "style": 3,
+  "engine": "eevee",
+  "rig_style": "sharp",
+  "face_pack": "faces_cinema",
+  "cast": {
+    "leo": "jax",
+    "ruby": "mia"
+  },
+  "scales": {
+    "ruby": 0.72
+  },
+  "beats": [
+    {
+      "text": "At nine o'clock, I caught my little sister on my computer.",
+      "speaker": "narrator",
+      "music": "thriller",
+      "set": "cinema_bedroom",
+      "look": "cinema_thriller",
+      "place": {
+        "ruby": [2.2, -4.4, -12],
+        "leo": [-4.2, 2.2, -145]
+      },
+      "screens": [
+        {
+          "name": "darkweb_monitor",
+          "screen_kind": "darkweb",
+          "pos": [-1.2, -9.2, 4.9],
+          "screen_size": [5.2, 2.9],
+          "yaw": 0,
+          "title": "HITMEN HIRED:",
+          "big": "100",
+          "banner": "REASON: HE BROKE MY TABLET",
+          "accent": "#3b82f6",
+          "emit": 2.4,
+          "glow_energy": 65.0
+        }
+      ],
+      "particles": [
+        {"style": "sparks", "n": 18, "pos": [0, -3, 4], "span": [14, 10, 7]}
+      ],
+      "do": [
+        {"who": "ruby", "do": "face", "at": 0.0, "face": "manic_stare"},
+        {"who": "ruby", "do": "pose", "at": 0.0, "pose": {"arms.swing": 55, "head.turn": -12}, "keep": true},
+        {"who": "leo", "do": "face", "at": 0.0, "face": "shock"},
+        {"who": "leo", "do": "recoil", "at": "w4", "dist": 1.4}
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "ride": [
+            {"at": 0, "on": ["ruby", "prop:darkweb_monitor"], "size": 0.55, "az": 16, "world_az": true, "height": "chest", "fov": 42},
+            {"at": "w6", "on": "ruby", "size": 0.78, "az": 8, "world_az": true, "height": "chest", "fov": 38}
+          ],
+          "handheld": 0.12
+        }
+      ]
+    },
+    {
+      "text": "\"You're going to pay for this.\"",
+      "speaker": "ruby",
+      "spoken": true,
+      "music": "silence",
+      "pause_after": 0.45,
+      "set": "cinema_bedroom",
+      "look": "cinema_thriller",
+      "place": {
+        "ruby": [1.8, -4.2, -6]
+      },
+      "screens": [
+        {
+          "name": "darkweb_monitor",
+          "screen_kind": "darkweb",
+          "pos": [-1.4, -9.2, 4.9],
+          "screen_size": [5.2, 2.9],
+          "yaw": 0,
+          "title": "HITMEN HIRED:",
+          "big": "100",
+          "banner": "NO CANCELLING.",
+          "accent": "#ef4444",
+          "emit": 2.6,
+          "glow_energy": 70.0
+        }
+      ],
+      "do": [
+        {"who": "ruby", "do": "face", "at": 0.0, "face": "manic_stare"},
+        {"who": "ruby", "do": "face", "at": "w3", "face": "smirk_side"},
+        {"who": "ruby", "do": "look", "at": "w3", "nod": -6, "turn": 8}
+      ],
+      "sfx": [
+        ["horror_sting", "w3", 0.75]
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "ruby",
+          "size": "close",
+          "az": 4,
+          "world_az": true,
+          "fov": 36,
+          "move": "push",
+          "amount": 0.04,
+          "drift": 0.14,
+          "jump_zoom": {"at": "w3", "factor": 1.38}
+        }
+      ]
+    },
+    {
+      "text": "Ten minutes later, a hundred hitmen surrounded our street.",
+      "speaker": "narrator",
+      "music": "action",
+      "damage": {"leo": "soot"},
+      "set": "cinema_street_night",
+      "look": "cinema_night",
+      "place": {
+        "leo": [0.0, 0.0, 0]
+      },
+      "crowd_ring": {
+        "name": "hitmen_circle",
+        "pos": [0.0, 0.0, 0.0],
+        "n": 44,
+        "radius": 13.5,
+        "rows": 2,
+        "tie": "#dc2626",
+        "armed": true
+      },
+      "particles": [
+        {"style": "rain", "n": 55, "pos": [0, 0, 10], "span": [34, 28, 18]}
+      ],
+      "do": [
+        {"who": "leo", "do": "face", "at": 0.0, "face": "terror"},
+        {"who": "leo", "do": "pose", "at": 0.0, "pose": {"arms.swing": 148, "arms.raise": 16}, "keep": true}
+      ],
+      "sfx": [
+        ["boom", 0.05, 0.9]
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "medium",
+          "az": 6,
+          "world_az": true,
+          "crane": {"dur": 3.4, "dist_to": 38.0, "el_to": 44.0, "az_delta": 14.0}
+        }
+      ]
+    },
+    {
+      "text": "\"Wait—are those laser sights?!\"",
+      "speaker": "leo",
+      "spoken": true,
+      "music": "action",
+      "set": "cinema_rooftop_city",
+      "look": "cinema_day",
+      "place": {
+        "leo": [-2.2, 4.5, -18],
+        "ruby": [2.8, -5.5, 12]
+      },
+      "particles": [
+        {"style": "feathers", "n": 42, "pos": [0, 0, 4.5], "span": [20, 16, 9]}
+      ],
+      "lasers": [
+        {"at": 0.0, "from": [2, -48, 22], "target": [-2.2, 4.5, 3.2], "n": 24, "spread": 20.0}
+      ],
+      "do": [
+        {"who": "leo", "do": "hold", "item": "pistol", "at": 0.0, "until": 4.0},
+        {"who": "leo", "do": "face", "at": 0.0, "face": "smug"},
+        {"who": "leo", "do": "face", "at": "w1", "face": "panic_blush"},
+        {"who": "ruby", "do": "hold", "item": "tablet", "at": 0.0, "until": 4.0},
+        {"who": "ruby", "do": "face", "at": 0.0, "face": "smirk_side"}
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": ["leo", "ruby"],
+          "size": 0.62,
+          "az": -18,
+          "world_az": true,
+          "height": "chest",
+          "fov": 42,
+          "move": "push",
+          "amount": 0.03,
+          "drift": 0.14,
+          "rack_focus": {"from": "leo", "to": "ruby", "at": "w2", "dur": 1.1, "fstop": 1.5}
+        }
+      ]
+    },
+    {
+      "text": "",
+      "dur": 2.4,
+      "speaker": "narrator",
+      "music": "silence",
+      "set": "cinema_rooftop_city",
+      "look": "cinema_sunset",
+      "place": {
+        "leo": [-1.0, 2.5, 6]
+      },
+      "blasts": [
+        {"at": 0.15, "pos": [0.0, -10.0, 1.0], "scale": 1.6, "dur": 1.5, "sfx": false}
+      ],
+      "particles": [
+        {"style": "embers", "n": 38, "pos": [0, -3, 4], "span": [20, 14, 10]}
+      ],
+      "overlays": [
+        {"overlay": "outro_card", "at": 1.35, "until": 2.6, "text": "WATCH THIS VIDEO"}
+      ],
+      "do": [
+        {"who": "leo", "do": "face", "at": 0.0, "face": "deadpan"},
+        {"who": "leo", "do": "walk", "at": 0.0, "to": [-1.0, 7.5], "stop": false}
+      ],
+      "sfx": [
+        ["boom", 0.15, 1.15],
+        ["gunshot", 1.32, 1.15]
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "medium",
+          "az": 8,
+          "world_az": true,
+          "height": "ground",
+          "fov": 46,
+          "move": "pull",
+          "amount": 0.06,
+          "drift": 0.15,
+          "shake": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "use": "sunlit Tokyo-inspired urban rooftop surrounded by multi-story office buildings, striped awnings, and rooftop billboards",
+  "look": "cinema_day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-16, -12, 16, 12],
+  "lanes": [],
+  "spots": []
+}
